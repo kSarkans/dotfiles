@@ -11,8 +11,8 @@
   "git": {
     "inline_blame": {
       "enabled": false,
-      "padding": 7
-    }
+      "padding": 7,
+    },
   },
   "window_title_format": "${projectName}${separator}${fileName}",
   "prettier": {
@@ -95,10 +95,13 @@
   "cursor_animation": {
     "enabled": true,
   },
-  "buffer_font_family": "ZedMono Nerd Font Propo",
+  "buffer_font_family": "Maple Mono NF",
+  "buffer_font_features": {
+    "calt": false,
+  },
   "gutter": {
     "git_gutter_width": {
-      "custom": 1.0
+      "custom": 1.0,
     },
     "breakpoints": true,
     "bookmarks": true,
@@ -154,9 +157,9 @@
     "hide_root": false,
     "auto_fold_dirs": false,
   },
-  "ui_font_family": "ZedMono Nerd Font Propo",
+  "ui_font_family": "Maple Mono NF",
   "agent_buffer_font_size": 15.0,
-  "agent_buffer_font_family": "ZedMono Nerd Font Propo",
+  "agent_buffer_font_family": "Maple Mono NF",
   "mouse_wheel_zoom": true,
   "restore_on_startup": "launchpad",
   "minimap": {
@@ -180,7 +183,7 @@
   },
   "buffer_line_height": "comfortable",
   "terminal": {
-    "font_family": "ZedMono Nerd Font Propo",
+    "font_family": "Maple Mono NF",
     "dock": "bottom",
     "show_count_badge": false,
   },
@@ -205,7 +208,7 @@
   "buffer_font_size": 15.0,
   "theme": {
     "mode": "dark",
-    "light": "GitHub Light",
+    "light": "Ayu Light",
     "dark": "Jellybeans",
   },
   "completions": {

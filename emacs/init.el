@@ -1,6 +1,9 @@
 ;;; -*- lexical-binding: t -*-
 
+;;------------------------------------------------
 ;; Package manager
+;;------------------------------------------------
+
 (require 'package)
 (setq package-archives '(("melpa" . "https://melpa.org/packages/")
                          ("gnu" . "https://elpa.gnu.org/packages/")
@@ -13,7 +16,10 @@
   )
 (eval-when-compile (require 'use-package))
 
+;;------------------------------------------------
 ;; Import PATH from shell
+;;------------------------------------------------
+
 (use-package exec-path-from-shell
   :ensure t
   :if (memq window-system '(mac ns x pgtk))
@@ -21,36 +27,45 @@
   (exec-path-from-shell-initialize)
   )
 
+;;------------------------------------------------
 ;; Basic settings
+;;------------------------------------------------
 
-; (setq desktop-save t)
-; (setq desktop-restore-frames t)
 (setq inhibit-startup-screen t)
 (setq select-enable-clipboard t)
 (scroll-bar-mode -1)
 (tool-bar-mode -1)
 (menu-bar-mode -1)
-; (desktop-save-mode 1)
 
+;;------------------------------------------------
 ;; Interface
+;;------------------------------------------------
+
+(require 'ls-lisp)
+
+(setq ls-lisp-use-insert-directory-program nil)
+(setq dired-listing-switches "-lah --group-directories-first")
 (setq frame-resize-pixelwise t)
 (setq ring-bell-function 'ignore)
 (setq visible-bell t)
 (setq scroll-conservatively 101)
 (setq scroll-margin 6)
 (setq global-auto-revert-non-file-buffers t)
-(setq dired-listing-switches "-lah --group-directories-first")
 (setq use-short-answers t)
 (setq completion-ignore-case t)
 (setq read-file-name-completion-ignore-case t)
 (setq read-buffer-completion-ignore-case t)
-(setq display-line-numbers 'relative)
+(setq minibuffer-visible-completions t)
+(setq completion-auto-select 'second-tab)
+(setq completion-eager-update t)
+(setq completions-detailed t)
+(setq completions-group t)
+(setq completion-styles '(basic partial-completion substring))
 (setq c-default-style "java")
 (setq display-line-numbers-type 'relative)
+
 (setq-default tab-width 4)
 (setq-default indent-tabs-mode nil)
-; (pixel-scroll-precision-mode 1)
-(global-auto-revert-mode 1)
 
 ;; Fix line numbers font size on some themes.
 (add-hook 'enable-theme-functions
@@ -75,16 +90,24 @@
 (savehist-mode 1)
 (recentf-mode 1)
 
+(setq make-backup-files nil)
+(setq auto-save-default nil)
+
+;;------------------------------------------------
+;; Keybinds
+;;------------------------------------------------
+
 (setq compile-command "")
 (global-set-key (kbd "C-x m") 'compile)
+(global-set-key (kbd "C-c e") 'treemacs)
 
 (when (fboundp 'windmove-default-keybindings)
   (windmove-default-keybindings))
 
-(setq make-backup-files nil)
-(setq auto-save-default nil)
-
+;;------------------------------------------------
 ;; Vendored
+;;------------------------------------------------
+
 (add-to-list 'custom-theme-load-path (expand-file-name "vendor/themes" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "vendor/modes" user-emacs-directory))
 
@@ -140,7 +163,9 @@
   :config
   (which-key-mode 1))
 
+;;------------------------------------------------
 ;; Post-config
+;;------------------------------------------------
 
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file 'noerror)

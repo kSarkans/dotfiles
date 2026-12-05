@@ -7,12 +7,13 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "diff_view_style": "unified",
   "diagnostics_max_severity": "off",
   "git": {
     "inline_blame": {
       "enabled": false,
-      "padding": 7,
-    },
+      "padding": 7
+    }
   },
   "window_title_format": "${projectName}${separator}${fileName}",
   "prettier": {
@@ -96,12 +97,9 @@
     "enabled": true,
   },
   "buffer_font_family": "Maple Mono NF",
-  "buffer_font_features": {
-    "calt": false,
-  },
   "gutter": {
     "git_gutter_width": {
-      "custom": 1.0,
+      "custom": 1.0
     },
     "breakpoints": true,
     "bookmarks": true,
@@ -208,8 +206,8 @@
   "buffer_font_size": 15.0,
   "theme": {
     "mode": "dark",
-    "light": "Ayu Light",
-    "dark": "Jellybeans",
+    "light": "GitHub Light",
+    "dark": "Naysayer",
   },
   "completions": {
     "lsp_insert_mode": "insert",

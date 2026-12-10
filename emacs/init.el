@@ -44,7 +44,10 @@
 (require 'ls-lisp)
 
 (setq ls-lisp-use-insert-directory-program nil)
-(setq dired-listing-switches "-lah --group-directories-first")
+(setq ls-lisp-use-string-collate nil)
+(setq ls-lisp-dirs-first t)
+(setq ls-lisp-ignore-case nil)
+(setq dired-listing-switches "-lah")
 (setq frame-resize-pixelwise t)
 (setq ring-bell-function 'ignore)
 (setq visible-bell t)
@@ -131,8 +134,10 @@
     (add-to-list 'mc/cmds-to-run-for-all cmd)))
 
 (use-package eglot
+  :ensure nil
   :config
   (add-to-list 'eglot-ignored-server-capabilities :inlayHintProvider)
+  (put 'eglot-flymake-backend 'flymake-always-safe t)
   :bind (:map eglot-mode-map
               ("C-c C-l f" . eglot-format)
               ("C-c C-l F" . eglot-format-buffer)
@@ -162,6 +167,8 @@
 (use-package which-key
   :config
   (which-key-mode 1))
+
+;; (evil-mode 1)
 
 ;;------------------------------------------------
 ;; Post-config

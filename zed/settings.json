@@ -80,7 +80,7 @@
     "show_pinned_tabs_in_separate_row": false,
     "show_tab_bar_buttons": false,
     "show_nav_history_buttons": false,
-    "show": false,
+    "show": true,
   },
   "relative_line_numbers": "enabled",
   "cursor_shape": "block",
@@ -207,7 +207,7 @@
   "theme": {
     "mode": "dark",
     "light": "GitHub Light",
-    "dark": "Naysayer",
+    "dark": "Jellybeans",
   },
   "completions": {
     "lsp_insert_mode": "insert",

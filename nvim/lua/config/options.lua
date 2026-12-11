@@ -1,9 +1,6 @@
 local opt = vim.opt
 local cmd = vim.cmd
 
-vim.g.mapleader      = " "
-vim.g.maplocalleader = "\\"
-
 -- Line numbers
 opt.number         = true -- line numbers
 opt.relativenumber = true -- relative line numbers
@@ -30,7 +27,7 @@ opt.listchars     =       -- whitespace symbols
     { tab = '» ', trail = '·', space = '·', nbsp = '␣' }
 vim.g.netrw_hide  = 0     -- show not-hidden (0 = show all, 2 = show only hidden)
 
-cmd.colorscheme("catppuccin") -- set colorscheme
+cmd.colorscheme("tokyonight-night") -- set colorscheme
 
 -- Behaviour
 opt.mouse      = "a"           -- enable mouse in all modes
